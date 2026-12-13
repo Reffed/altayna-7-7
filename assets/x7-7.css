@@ -1,0 +1,58 @@
+/* 7.7 «Тайна» — №7 + вход через туман (идея владельца: «Алтай» + «тайна», загадочность региона).
+   Первый раз за визит на главной: ночь в тумане → туман рассеивается → сайт сам нажимает «День» */
+
+/* пока скрипт не загрузился — сразу ночная пелена, чтобы сайт не мелькнул */
+html.intro body::before { content: ''; position: fixed; inset: 0; z-index: 399; background: radial-gradient(90% 80% at 50% 45%, #3A4770 0%, #1A2347 60%, #0E1430 100%); }
+html.intro.x77-ready body::before { display: none; }
+html.intro { overflow: hidden; }
+
+.x77-fog { position: fixed; inset: 0; z-index: 400; overflow: hidden; cursor: pointer; }
+.x77-fog .veil { position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 45%, #3A4770 0%, #1A2347 60%, #0E1430 100%);
+  transition: opacity 2.4s ease .2s; }
+/* слои тумана: снаружи — уход в сторону, внутри — медленное дыхание */
+.x77-fog b { position: absolute; width: 150vw; height: 150vh; left: var(--x); top: var(--y); opacity: var(--o, .6);
+  transition: transform 3.2s cubic-bezier(.45,0,.2,1), opacity 2.6s ease .35s; will-change: transform, opacity; }
+.x77-fog b i { position: absolute; inset: 0; background-position: center; background-size: 100% 100%; background-repeat: no-repeat; filter: blur(var(--bl, 6px)) brightness(.82) sepia(.15) hue-rotate(190deg);
+  animation: x77-breathe var(--t, 9s) ease-in-out infinite alternate; will-change: transform; }
+@keyframes x77-breathe { from { transform: translate3d(-3%, 0, 0) scale(1); } to { transform: translate3d(3%, -2%, 0) scale(1.08); } }
+.x77-fog.go b { transform: translate3d(var(--dx), var(--dy), 0) scale(1.45); opacity: 0; }
+.x77-fog.go .veil { opacity: 0; }
+
+/* слово: АЛ·ТАЙ·НА — «Алтай» сверху, «тайна» снизу */
+.x77-word { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; text-align: center; z-index: 2; pointer-events: none; color: #FFF6DA;
+  text-shadow: 0 0 24px rgba(14,20,48,.85), 0 0 60px rgba(14,20,48,.6); }
+.x77-word::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(900px, 110vw); height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(14,20,48,.55), transparent); z-index: -1; }
+.x77-name { position: relative; font: 500 clamp(2.8rem, 10vw, 7.4rem)/1 var(--head); letter-spacing: .18em; padding-left: .18em; white-space: nowrap; }
+.x77-name span { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(12px); transition: opacity 1.1s ease, filter 1.3s ease, transform 1.3s ease; }
+.x77-fog.s1 .x77-name span { opacity: 1; filter: blur(0); transform: none; }
+.x77-name span:nth-child(2) { transition-delay: .15s; } .x77-name span:nth-child(3) { transition-delay: .3s; }
+.x77-name span:nth-child(4) { transition-delay: .45s; } .x77-name span:nth-child(5) { transition-delay: .6s; }
+.x77-name span:nth-child(6) { transition-delay: .75s; } .x77-name span:nth-child(7) { transition-delay: .9s; }
+.x77-br { position: absolute; height: 14px; border: 1.5px solid rgba(233,196,106,.85); transform: scaleX(0); transition: transform .9s cubic-bezier(.6,0,.2,1); }
+.x77-br.top { border-bottom: 0; top: -26px; transform-origin: left; }
+.x77-br.bot { border-top: 0; bottom: -26px; transform-origin: right; }
+.x77-br em { position: absolute; left: 50%; transform: translateX(-50%); font: italic 500 clamp(1rem, 2.2vw, 1.6rem)/1 var(--head); letter-spacing: .08em; color: #E9C46A; white-space: nowrap; opacity: 0; transition: opacity .8s ease .6s; }
+.x77-br.top em { bottom: 22px; } .x77-br.bot em { top: 22px; }
+.x77-fog.s2 .x77-br { transform: scaleX(1); } .x77-fog.s2 .x77-br.bot { transition-delay: .35s; }
+.x77-fog.s2 .x77-br em { opacity: 1; }
+.x77-cap { margin-top: 74px; font: .8rem var(--body); letter-spacing: .32em; text-transform: uppercase; color: rgba(255,246,218,.8); opacity: 0; transition: opacity 1s ease; }
+.x77-fog.s3 .x77-cap { opacity: 1; }
+.x77-fog.go .x77-word { opacity: 0; filter: blur(10px); transform: scale(1.06); transition: opacity 1.2s ease, filter 1.2s ease, transform 1.6s ease; }
+.x77-skip { position: absolute; z-index: 3; right: 24px; bottom: 22px; background: none; border: 0; color: rgba(255,246,218,.6); font: .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.x77-skip:hover { color: #FFF6DA; }
+.x77-fog.go .x77-skip { opacity: 0; transition: opacity .5s; }
+
+/* сайт под туманом: первый экран размыт и проявляется вместе с рассеиванием */
+.hero .bg { transition: filter 2.8s ease; }
+html.intro .hero .bg { filter: saturate(1.1) blur(14px) brightness(.75); }
+.hero .content { transition: opacity 1.4s ease .2s, transform 1.4s ease .2s; }
+html.intro .hero .content { opacity: 0; transform: translateY(24px); }
+html.intro .header { opacity: 0; }
+.header { transition: opacity 1.2s ease .4s; }
+
+/* кнопка «День» подсвечивается перед автонажатием */
+.mode-btn.x77-hint { animation: x77-hint 1.1s ease-in-out; }
+@keyframes x77-hint { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,196,106,0); transform: scale(1); }
+  45% { box-shadow: 0 0 0 8px rgba(233,196,106,.35), 0 0 30px 6px rgba(233,196,106,.6); transform: scale(1.12); } 70% { transform: scale(.94); } }
+
+@media (max-width: 560px) { .x77-fog b { width: 260vw; height: 130vh; } .x77-name { letter-spacing: .12em; padding-left: .12em; } .x77-cap { margin-top: 64px; font-size: .7rem; letter-spacing: .22em; } }
